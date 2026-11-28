@@ -16,6 +16,10 @@ const topics: { label: string; match: (tags: string[]) => boolean }[] = [
 			),
 	},
 	{
+		label: 'On ideaSquared',
+		match: (t) => t.includes('ideasquared'),
+	},
+	{
 		label: 'Homelab',
 		match: (t) => t.includes('homelab'),
 	},

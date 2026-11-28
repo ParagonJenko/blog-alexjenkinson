@@ -76,9 +76,10 @@ How it works:
 1. `npm run build` first runs `scripts/fetch-external-posts.mjs`.
 2. It reads ideaSquared's [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/) (default `https://ideasquared.co.uk/blog/feed.json`, override with `IDEASQUARED_FEED_URL`).
 3. It keeps items whose `authors` include `Alex Jenkinson` and saves title, summary, date, tags and URL to `src/data/external-posts.json`.
-4. If the feed can't be fetched, the saved file is kept and the build carries on.
+4. If there is no feed, it reads `https://ideasquared.co.uk/sitemap.xml`, opens each `/blog/<slug>/` page, and uses `<meta name="author">` (must start with `Alex Jenkinson`), `og:title`, `og:description`, `og:url` and the first `<time datetime>`. This is how it works today.
+5. If neither can be fetched, the saved file is kept and the build carries on.
 
-What ideaSquared's feed needs per item:
+A feed is optional. If ideaSquared adds one, it takes priority. Each item needs:
 
 ```json
 {
