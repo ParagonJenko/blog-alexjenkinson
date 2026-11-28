@@ -10,7 +10,7 @@ import {
 	pillars,
 	profile,
 } from '../data/profile';
-import { posts } from '../utils/content';
+import { allPosts } from '../utils/content';
 
 const workingStyle = [
 	{
@@ -194,7 +194,7 @@ const Home = () => (
 						All posts
 					</Link>
 				</div>
-				<PostList items={posts.slice(0, 4)} />
+				<PostList items={allPosts.slice(0, 4)} />
 			</div>
 		</section>
 

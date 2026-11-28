@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { Link, useParams } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import PostList from '../components/PostList';
-import { formatDate, posts } from '../utils/content';
+import { allPosts, formatDate, posts } from '../utils/content';
 import NotFound from './NotFound';
 
 const topics: { label: string; match: (tags: string[]) => boolean }[] = [
@@ -14,6 +14,10 @@ const topics: { label: string; match: (tags: string[]) => boolean }[] = [
 			t.some((x) =>
 				['react', 'typescript', 'nodejs', 'postgresql', 'javascript', 'backend', 'web', 'side projects', 'bigmoji', 'testing', 'scraping'].includes(x)
 			),
+	},
+	{
+		label: 'On ideaSquared',
+		match: (t) => t.includes('ideasquared'),
 	},
 	{
 		label: 'Homelab',
@@ -33,7 +37,7 @@ export const WritingIndex = () => {
 	const [topic, setTopic] = useState('All');
 	const filtered = useMemo(() => {
 		const t = topics.find((x) => x.label === topic)!;
-		return posts.filter((p) => t.match(p.tags));
+		return allPosts.filter((p) => t.match(p.tags));
 	}, [topic]);
 
 	return (

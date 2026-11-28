@@ -1,0 +1,32 @@
+[
+	{
+		"source": "ideaSquared",
+		"url": "https://ideasquared.co.uk/blog/building-agent-idea/",
+		"title": "Logs you can hand to an AI: building Agent Idea",
+		"summary": "How we built a logger that refuses personal data and a service that sanitises logs, so people and Claude can read them safely.",
+		"date": "2026-11-28",
+		"tags": [
+			"ideasquared"
+		]
+	},
+	{
+		"source": "ideaSquared",
+		"url": "https://ideasquared.co.uk/blog/building-eng/",
+		"title": "One command to set up a machine: building eng",
+		"summary": "How eng sets up an ideaSquared developer machine with one command, and what we learned building it.",
+		"date": "2026-11-28",
+		"tags": [
+			"ideasquared"
+		]
+	},
+	{
+		"source": "ideaSquared",
+		"url": "https://ideasquared.co.uk/blog/building-shipper/",
+		"title": "One way to deploy: building shipper",
+		"summary": "How shipper, the deploy tool behind every ideaSquared product, was built in eleven days, and what we had to fix.",
+		"date": "2026-11-28",
+		"tags": [
+			"ideasquared"
+		]
+	}
+]
