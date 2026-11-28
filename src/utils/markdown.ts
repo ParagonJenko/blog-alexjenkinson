@@ -25,9 +25,10 @@ export const parseFrontmatter = (
 	const metadata: Record<string, any> = {};
 
 	frontmatterLines.forEach((line) => {
-		const [key, ...valueParts] = line.split(':').map((part) => part.trim());
-		if (key && valueParts.length) {
-			let value = valueParts.join(':').trim();
+		const idx = line.indexOf(':');
+		const key = idx > 0 ? line.slice(0, idx).trim() : '';
+		if (key) {
+			let value = line.slice(idx + 1).trim();
 
 			// Remove quotes if present
 			if (value.startsWith("'") && value.endsWith("'")) {

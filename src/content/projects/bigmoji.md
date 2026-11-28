@@ -9,7 +9,7 @@ tech:
   - Bulma
   - Segment Analytics
 repository: https://github.com/ParagonJenko/slackbot-multiline-emoji-js
-blog_posts: [bigmoji-2-0, from-emojilover-to-bigmoji-creator, gif-support]
+blog_posts: [bigmoji-react-19, bigmoji-2-0, from-emojilover-to-bigmoji-creator, gif-support]
 live: https://bigmoji.alexjenkinson.com
 version: 1.0.0
 status: Active
