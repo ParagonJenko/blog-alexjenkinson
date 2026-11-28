@@ -12,8 +12,12 @@ const topics: { label: string; match: (tags: string[]) => boolean }[] = [
 		label: 'Engineering',
 		match: (t) =>
 			t.some((x) =>
-				['react', 'typescript', 'nodejs', 'postgresql', 'javascript', 'backend', 'web', 'side projects'].includes(x)
+				['react', 'typescript', 'nodejs', 'postgresql', 'javascript', 'backend', 'web', 'side projects', 'bigmoji', 'testing', 'scraping'].includes(x)
 			),
+	},
+	{
+		label: 'Homelab',
+		match: (t) => t.includes('homelab'),
 	},
 	{
 		label: 'Neurodiversity',
