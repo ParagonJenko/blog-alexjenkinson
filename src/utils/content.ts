@@ -1,3 +1,4 @@
+import externalData from '../data/external-posts.json';
 import { parseFrontmatter } from './markdown';
 
 export interface Post {
@@ -9,6 +10,8 @@ export interface Post {
 	series_order?: number;
 	summary?: string;
 	content: string;
+	// Set when the post lives on another site; the list links out to it.
+	external?: { url: string; source: string };
 }
 
 export interface Project {
@@ -76,6 +79,32 @@ export const posts: Post[] = Object.entries(blogFiles)
 	})
 	.filter((p) => !p.draft)
 	.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+// Posts Alex wrote elsewhere, fetched at build time by
+// scripts/fetch-external-posts.mjs. Only metadata is stored here.
+const externalPosts: Post[] = (
+	externalData as {
+		source: string;
+		url: string;
+		title: string;
+		summary: string;
+		date: string;
+		tags: string[];
+	}[]
+).map((e) => ({
+	slug: `${e.source}:${e.url}`,
+	title: e.title,
+	date: e.date,
+	tags: e.tags,
+	summary: e.summary,
+	content: '',
+	external: { url: e.url, source: e.source },
+}));
+
+// Everything for lists: local posts plus external ones, newest first.
+export const allPosts: Post[] = [...posts, ...externalPosts].sort(
+	(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+);
 
 export const projects: Project[] = Object.entries(projectFiles)
 	.map(([path, raw]) => {

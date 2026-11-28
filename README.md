@@ -66,3 +66,30 @@ This site is automatically deployed to Netlify when changes are pushed to the ma
 
 MIT © Alex Jenkinson
 
+
+## 🔗 Posts from ideaSquared
+
+Posts I write on [ideasquared.co.uk](https://ideasquared.co.uk) appear in the Writing list here and link out. The content is not copied, so ideaSquared stays the original.
+
+How it works:
+
+1. `npm run build` first runs `scripts/fetch-external-posts.mjs`.
+2. It reads ideaSquared's [JSON Feed 1.1](https://www.jsonfeed.org/version/1.1/) (default `https://ideasquared.co.uk/blog/feed.json`, override with `IDEASQUARED_FEED_URL`).
+3. It keeps items whose `authors` include `Alex Jenkinson` and saves title, summary, date, tags and URL to `src/data/external-posts.json`.
+4. If the feed can't be fetched, the saved file is kept and the build carries on.
+
+What ideaSquared's feed needs per item:
+
+```json
+{
+  "id": "https://ideasquared.co.uk/blog/my-post/",
+  "url": "https://ideasquared.co.uk/blog/my-post/",
+  "title": "My post",
+  "summary": "One or two sentences.",
+  "date_published": "2026-12-01T09:00:00Z",
+  "authors": [{ "name": "Alex Jenkinson", "url": "https://alexjenkinson.com" }],
+  "tags": ["engineering"]
+}
+```
+
+To pick up new posts straight away, create a Netlify build hook for this site and call it (POST) from ideaSquared's deploy. Otherwise they appear on the next deploy of this site.
