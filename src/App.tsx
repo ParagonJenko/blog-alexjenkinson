@@ -1,91 +1,35 @@
-import { useEffect, useState } from 'react';
-import { Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import styled, { ThemeProvider } from 'styled-components';
-import Navbar from './components/Navbar';
-import ThemeSwitcher from './components/ThemeSwitcher';
-import { GlobalStyles } from './GlobalStyles';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import Layout from './components/Layout';
 import About from './pages/About';
-import Blog from './pages/Blog';
 import Home from './pages/Home';
-import Links from './pages/Links';
-import Projects from './pages/Projects';
-import { ThemeName, getTheme } from './themes';
+import NotFound from './pages/NotFound';
+import { WorkDetail, WorkIndex } from './pages/Work';
+import { WritingIndex, WritingPost } from './pages/Writing';
 
-const DEFAULT_THEME: ThemeName = 'dos';
-const THEME_STORAGE_KEY = 'preferred-theme';
+// Old /blog URLs (including /blog/<series>/<slug>) redirect to /writing/<slug>.
+const LegacyBlog = () => {
+	const params = useParams();
+	const slug = params['*']?.split('/').filter(Boolean).pop();
+	return <Navigate to={slug ? `/writing/${slug}` : '/writing'} replace />;
+};
 
-const AppContainer = styled.div`
-	display: flex;
-	flex-direction: column;
-	width: 100%;
-	min-height: 100vh;
-`;
-
-const PageContainer = styled.div`
-	flex: 1;
-	width: 100%;
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 2rem;
-	padding-top: 4.5rem;
-
-	@media (max-width: 768px) {
-		padding: 1rem;
-		padding-top: 4.5rem;
-	}
-`;
-
-const FloatingThemeSwitcher = styled.div`
-	position: fixed;
-	top: 4.5rem; /* Position below navbar */
-	right: 1rem;
-	z-index: 999;
-	background: ${({ theme }) => theme.background};
-	border: 1px solid ${({ theme }) => theme.text};
-	padding: 0.5rem;
-	border-radius: 4px;
-
-	@media (max-width: 768px) {
-		top: auto;
-		bottom: 1rem;
-	}
-`;
-
-function App() {
-	const [currentTheme, setCurrentTheme] = useState<ThemeName>(() => {
-		const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-		return (savedTheme as ThemeName) || DEFAULT_THEME;
-	});
-
-	useEffect(() => {
-		localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
-	}, [currentTheme]);
-
-	return (
-		<ThemeProvider theme={getTheme(currentTheme)}>
-			<GlobalStyles theme={getTheme(currentTheme)} />
-			<Router>
-				<AppContainer>
-					<Navbar />
-					<FloatingThemeSwitcher>
-						<ThemeSwitcher
-							currentTheme={currentTheme}
-							setTheme={setCurrentTheme}
-						/>
-					</FloatingThemeSwitcher>
-					<PageContainer>
-						<Routes>
-							<Route path='/' element={<Home />} />
-							<Route path='/blog/*' element={<Blog />} />
-							<Route path='/projects' element={<Projects />} />
-							<Route path='/about' element={<About />} />
-							<Route path='/links' element={<Links />} />
-						</Routes>
-					</PageContainer>
-				</AppContainer>
-			</Router>
-		</ThemeProvider>
-	);
-}
+const App = () => (
+	<BrowserRouter>
+		<Routes>
+			<Route element={<Layout />}>
+				<Route index element={<Home />} />
+				<Route path='work' element={<WorkIndex />} />
+				<Route path='work/:slug' element={<WorkDetail />} />
+				<Route path='writing' element={<WritingIndex />} />
+				<Route path='writing/:slug' element={<WritingPost />} />
+				<Route path='about' element={<About />} />
+				<Route path='blog/*' element={<LegacyBlog />} />
+				<Route path='projects' element={<Navigate to='/work' replace />} />
+				<Route path='links' element={<Navigate to='/#contact' replace />} />
+				<Route path='*' element={<NotFound />} />
+			</Route>
+		</Routes>
+	</BrowserRouter>
+);
 
 export default App;

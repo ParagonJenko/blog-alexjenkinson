@@ -1,264 +1,145 @@
-import { useState } from 'react';
-import styled from 'styled-components';
+import { FiDownload, FiExternalLink } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
+import { profile } from '../data/profile';
 
-const AboutContainer = styled.div`
-	width: 100%;
-	max-width: 800px;
-	margin: 0 auto;
-	padding: 2rem 0;
-`;
+const communication = [
+	'Be direct and clear. I take things literally, so implied meaning can get lost.',
+	'Put complex topics in writing so I can process them properly.',
+	'Give me time to think before I respond, especially in meetings.',
+	'Clear expectations and structure help me do my best work.',
+	'I may need short breaks during long social sessions to recharge.',
+];
 
-const Title = styled.h1`
-	font-size: clamp(2rem, 5vw, 3rem);
-	margin-bottom: 1.5rem;
-	color: ${({ theme }) => theme.accent};
-`;
+const interview = [
+	'Questions in advance and in writing.',
+	'Direct questions, with prompts and follow-ups as standard.',
+	'Competency-based questions about real experience, not hypotheticals.',
+	'Split multi-part questions into single questions.',
+	'Written instructions for technical tasks, especially under time pressure.',
+	'Text-based communication outside the interview itself.',
+	'A conversational format where possible.',
+];
 
-const Content = styled.div`
-	font-size: clamp(1rem, 2vw, 1.2rem);
-	line-height: 1.6;
+const About = () => (
+	<>
+		<header className='page-head'>
+			<div className='wrap'>
+				<p className='eyebrow'>About</p>
+				<h1 className='display'>
+					Hi, I'm Alex. Most people call me <em>Jenko.</em>
+				</h1>
+				<p className='lede'>
+					I learn by doing and I need to know <strong>why</strong>. That
+					combination took me from customer service at Monzo, through card
+					disputes and quality assurance, to leading a React migration I wasn't
+					hired to do.
+				</p>
+			</div>
+		</header>
 
-	p {
-		margin-bottom: 1rem;
-	}
-`;
+		<div className='page-body'>
+			<div className='wrap'>
+				<section className='about-block about-grid'>
+					<h2>The short version</h2>
+					<div className='about-text'>
+						<p>
+							I studied Computer Science with Software Engineering at the
+							University of Hull. I joined Monzo in 2022 and have worked my way
+							through customer service, card payment disputes with Mastercard,
+							and into Quality, where I review processes for regulatory
+							compliance and find where they fail.
+						</p>
+						<p className='muted'>
+							Alongside that I build. Adopt Don't Shop is a full-stack platform
+							for UK animal rescues. BigMoji is a tool my colleagues use in
+							Slack. At work I pitched and now lead the migration of an internal
+							React and TypeScript app.
+						</p>
+						<p className='muted'>
+							Before Monzo I edited 50+ videos for content creators and ran
+							sound and lighting for university events. I've been making things
+							on the internet since my first Minecraft YouTube channel.
+						</p>
+						<p style={{ marginTop: 24 }}>
+							<Link className='text-link' to='/work'>
+								See what I've built
+							</Link>
+						</p>
+					</div>
+				</section>
 
-const CVSection = styled.div`
-	margin-top: 2rem;
-	padding: 1rem;
-	border: 2px solid ${({ theme }) => theme.accent};
-	border-radius: 8px;
-	text-align: center;
-`;
+				<section className='about-block about-grid' id='working-style'>
+					<div>
+						<h2>Working with me</h2>
+						<p className='eyebrow' style={{ marginTop: 12 }}>
+							AuDHD: autistic and ADHD
+						</p>
+					</div>
+					<div className='about-text'>
+						<p>
+							I was diagnosed after COVID, following a period of burnout. It
+							finally explained how I work: intense focus on problems that
+							interest me, spotting patterns other people miss, and a direct
+							communication style.
+						</p>
+						<p className='muted'>
+							It also means some environments cost me more than others. Here is
+							what helps.
+						</p>
+						<ul className='checklist' style={{ marginTop: 24 }}>
+							{communication.map((c) => (
+								<li key={c}>
+									<span style={{ color: 'var(--ink)', fontSize: '1rem' }}>{c}</span>
+								</li>
+							))}
+						</ul>
+						<p style={{ marginTop: 24 }}>
+							<Link className='text-link' to='/writing/being-audhddev'>
+								Read: Being an AuDHD developer
+							</Link>
+						</p>
+					</div>
+				</section>
 
-const ToggleButton = styled.button`
-	background: none;
-	border: none;
-	color: ${({ theme }) => theme.accent};
-	font-size: 1.2rem;
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin: 0 auto;
-	padding: 0.5rem 1rem;
-	border-radius: 4px;
-	transition: background-color 0.2s ease;
+				<section className='about-block about-grid' id='interviews'>
+					<div>
+						<h2>Interviewing me</h2>
+						<p className='eyebrow' style={{ marginTop: 12 }}>
+							Reasonable adjustments
+						</p>
+					</div>
+					<div className='about-text'>
+						<p className='muted'>
+							If you are hiring, these adjustments let you see what I can
+							actually do. Thank you for making them.
+						</p>
+						<ul className='checklist' style={{ marginTop: 24 }}>
+							{interview.map((c) => (
+								<li key={c}>
+									<span style={{ color: 'var(--ink)', fontSize: '1rem' }}>{c}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				</section>
 
-	&:hover {
-		background-color: ${({ theme }) => `${theme.accent}10`};
-	}
-
-	svg {
-		transition: transform 0.3s ease;
-	}
-`;
-
-const NeuroDivSection = styled.div`
-	margin-top: 2rem;
-	padding: 1.5rem;
-	background-color: ${({ theme }) => `${theme.accent}10`};
-	border-radius: 8px;
-`;
-
-const SectionTitle = styled.h2`
-	color: ${({ theme }) => theme.accent};
-	margin-bottom: 1rem;
-	font-size: clamp(1.5rem, 3vw, 2rem);
-`;
-
-const SupportList = styled.ul`
-	list-style-type: none;
-	padding: 0;
-	margin: 1rem 0;
-
-	li {
-		margin: 0.8rem 0;
-		padding-left: 1.5rem;
-		position: relative;
-
-		&:before {
-			content: '•';
-			color: ${({ theme }) => theme.accent};
-			position: absolute;
-			left: 0;
-			font-weight: bold;
-		}
-	}
-`;
-
-const PDFViewer = styled.iframe`
-	width: 100%;
-	height: 800px;
-	border: none;
-	margin: 1rem 0;
-	border-radius: 4px;
-`;
-
-const CVActions = styled.div`
-	display: flex;
-	gap: 1rem;
-	justify-content: center;
-	margin-top: 1rem;
-`;
-
-const CVLink = styled.a`
-	display: inline-block;
-	padding: 0.8rem 1.5rem;
-	background-color: ${({ theme }) => theme.accent};
-	color: ${({ theme }) => theme.background};
-	text-decoration: none;
-	border-radius: 4px;
-	font-weight: bold;
-	transition: opacity 0.2s ease;
-
-	&:hover {
-		opacity: 0.9;
-	}
-`;
-
-const CollapsibleContent = styled.div<{ $isOpen: boolean }>`
-	max-height: ${(props) => (props.$isOpen ? '2000px' : '0')};
-	overflow: hidden;
-	transition: max-height 0.5s ease-in-out;
-	opacity: ${(props) => (props.$isOpen ? '1' : '0')};
-	transition: max-height 0.5s ease-in-out, opacity 0.3s ease-in-out;
-`;
-
-const ChevronIcon = ({ isOpen }: { isOpen: boolean }) => (
-	<svg
-		width='20'
-		height='20'
-		viewBox='0 0 20 20'
-		fill='currentColor'
-		style={{
-			transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-		}}
-	>
-		<path d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' />
-	</svg>
+				<section className='about-block' id='cv'>
+					<div className='section-head-row'>
+						<h2 className='section-title'>CV</h2>
+						<div className='case-links' style={{ marginTop: 0 }}>
+							<a className='btn btn-primary' href={profile.cv} download>
+								<FiDownload /> Download
+							</a>
+							<a className='btn btn-ghost' href={profile.cv} target='_blank' rel='noopener noreferrer'>
+								Open <FiExternalLink />
+							</a>
+						</div>
+					</div>
+					<iframe className='cv-frame' src={profile.cv} title='Alex Jenkinson CV' />
+				</section>
+			</div>
+		</div>
+	</>
 );
-
-const About = () => {
-	const [isNeuroDivOpen, setIsNeuroDivOpen] = useState(false);
-
-	return (
-		<AboutContainer>
-			<Title>About me</Title>
-			<Content>
-				<p>
-					Hi, I'm Alex - also known as Jenko online and sometimes in person!
-				</p>
-				<p>
-					I build things for fun primarily for the web space but also I work in
-					the FinTech space in Risk & Compliance.
-				</p>
-				<p>
-					I love learning by doing and will absorb knowledge much quicker that
-					way. I'm also obsessed with knowing <b>why</b> about things, so will
-					always push to try get that full context to support my understanding.
-				</p>
-				<p>
-					I have ADHD and Autism (AuDHD) so speak pretty directly and
-					accurately. Feel free to read more in my journey below!
-				</p>
-			</Content>
-
-			<NeuroDivSection>
-				<ToggleButton onClick={() => setIsNeuroDivOpen(!isNeuroDivOpen)}>
-					My Neurodiversity Journey <ChevronIcon isOpen={isNeuroDivOpen} />
-				</ToggleButton>
-
-				<CollapsibleContent $isOpen={isNeuroDivOpen}>
-					<Content>
-						<p>
-							I was in the pipeline to be diagnosed with a personaliy disorder
-							until COVID happened. This led to a significant period of burnout,
-							skill regression and finally a realisation that I had Autism AND
-							ADHD. This combination is often referred to as AuDHD, and it
-							shapes how I interact with the world in both challenging and
-							beneficial ways.
-						</p>
-						<p>
-							My neurodivergent traits contribute to my ability to think outside
-							the box, notice patterns others might miss, and maintain intense
-							focus on topics that interest me. However, they can also present
-							challenges in certain environments and social situations.
-						</p>
-
-						<SectionTitle>
-							How to best support my communication style
-						</SectionTitle>
-						<SupportList>
-							<li>
-								I appreciate direct, clear communication without implied
-								meanings
-							</li>
-							<li>
-								Written communication often works best for complex topics,
-								allowing me to process information at my own pace
-							</li>
-							<li>
-								I may need time to process information before responding,
-								especially in meetings
-							</li>
-							<li>I tend to be very literal and precise in my communication</li>
-							<li>I value structured environments and clear expectations</li>
-							<li>
-								I might need breaks during long social interactions to recharge
-							</li>
-						</SupportList>
-
-						<SectionTitle>
-							My reasonable adjustments for interviews
-						</SectionTitle>
-						<SupportList>
-							<li>
-								Using direct questions, prompts and follow ups as standard to
-								get a signal
-							</li>
-							<li>Providing the questions in advance and in writing</li>
-							<li>
-								Any communication outside of required face-to-face interviews to
-								be through text rather than verbally
-							</li>
-							<li>
-								Where possible the interview to ran in a conversational style
-								than a traditional format
-							</li>
-							<li>
-								Provide clear written instructions, specifically for technical
-								tasks as I struggle to process verbal instructions especially
-								under time limits and pressure
-							</li>
-							<li>
-								Where a structured interview is required utilising
-								competency-based questions asking about specific experiences
-								rather than hypothetical scenarios
-							</li>
-							<li>
-								Any multi-part questions to be split into individual questions
-								(where written questions are not provided)
-							</li>
-						</SupportList>
-					</Content>
-				</CollapsibleContent>
-			</NeuroDivSection>
-
-			<CVSection>
-				<h2>My CV</h2>
-				<PDFViewer src='/CV.pdf' title='CV Preview' />
-				<CVActions>
-					<CVLink href='/CV.pdf' target='_blank' rel='noopener noreferrer'>
-						Open in New Tab
-					</CVLink>
-					<CVLink href='/CV.pdf' download>
-						Download CV
-					</CVLink>
-				</CVActions>
-			</CVSection>
-		</AboutContainer>
-	);
-};
 
 export default About;

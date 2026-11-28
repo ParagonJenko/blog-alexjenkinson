@@ -1,25 +1,23 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/35da0cda-f36a-4bed-be4d-d4db0edc00ba/deploy-status)](https://app.netlify.com/sites/alexjenkinsonblog/deploys)
 
-# Alex Jenkinson's Blog
+# alexjenkinson.com
 
-My personal blog built with React, TypeScript, and Vite. This is where I share my thoughts and experiences on content creation, gaming, and technology.
+My personal site and portfolio, built with React, TypeScript and Vite. It shows my work, experience and writing.
 
 ## 🚀 Features
 
 - Modern, responsive design
 - Blog posts written in Markdown
-- Syntax highlighting for code blocks
-- Dark/Light theme support
+- Light and dark mode (follows system, with a toggle)
 - Fast and optimized performance
 - TypeScript for type safety
-- Styled with styled-components
+- Plain CSS with custom properties
 
 ## 🛠️ Tech Stack
 
 - React 19
 - TypeScript
 - Vite
-- Styled Components
 - React Router
 - React Markdown
 - Remark GFM
@@ -54,9 +52,11 @@ npm run dev
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
 
-## 📝 Adding Blog Posts
+## 📝 Content
 
-Blog posts are written in Markdown and stored in `src/content/blog/`. Each post should include frontmatter with metadata about the post.
+- Blog posts: Markdown in `src/content/blog/`, with frontmatter.
+- Projects: Markdown in `src/content/projects/`.
+- Home page facts, experience and case studies: `src/data/profile.ts`.
 
 ## 📦 Deployment
 
