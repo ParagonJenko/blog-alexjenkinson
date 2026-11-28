@@ -4,7 +4,7 @@
 export const profile = {
 	name: 'Alex Jenkinson',
 	handle: 'Jenko',
-	email: 'alexjenkinson@ideasquared.co.uk',
+	email: 'me@alexjenkinson.com',
 	cv: '/CV.pdf',
 	links: {
 		github: 'https://github.com/paragonjenko',
@@ -15,26 +15,26 @@ export const profile = {
 
 export const facts = [
 	{ value: '2022', label: 'At Monzo since' },
-	{ value: 'BSc', label: 'Computer Science with Software Engineering' },
-	{ value: '2', label: 'Live products built and run solo' },
-	{ value: 'TS', label: 'React, TypeScript, Node, PostgreSQL' },
+	{ value: '35k+', label: 'Vulnerable customer work items analysed for QA coverage gaps' },
+	{ value: '20+', label: 'Changes merged in a frontend theme migration' },
+	{ value: '11', label: 'Analysts I trained in SQL and dbt' },
 ];
 
 export const pillars = [
 	{
 		kicker: '01',
 		title: 'I think in risk',
-		body: 'Years inside a regulated bank: chargebacks with Mastercard, risk assessments, exit decisions, regulatory compliance reviews. I know what "it works" has to mean when money and customers are involved.',
+		body: 'I found that roughly one in four vulnerable customer work items never entered QA sampling, showed which high-risk queues were missing, and flagged it before a workflow migration. Complaints, vulnerability, disputes: I know where the risk sits.',
 	},
 	{
 		kicker: '02',
 		title: 'I ship software',
-		body: 'Full-stack TypeScript in production. I pitched and led the migration of an internal React app at Monzo, and I build and run my own products outside work.',
+		body: "Production frontend features in Monzo's internal tools, used by thousands of people a day. I pass code review across engineering teams and was recognised at All Hands for my engineering contributions.",
 	},
 	{
 		kicker: '03',
-		title: 'I fix processes',
-		body: 'My job is reviewing journeys end to end and finding where they break. I turn that into dashboards, renamed tasks, migrated workflows and lower handling time.',
+		title: 'I build the systems around the work',
+		body: 'BigQuery sampling logic, Apps Script allocators, Looker reporting and migration plans. Then I teach others to do it: I trained 11 analysts to write their own SQL and dbt.',
 	},
 ];
 
@@ -48,48 +48,44 @@ export interface Role {
 export const experience: Role[] = [
 	{
 		org: 'Monzo',
-		title: 'Quality Assessor',
-		period: 'Nov 2023 to present',
+		title: 'Quality Assurance Analyst',
+		period: 'Feb 2025 to present',
 		points: [
-			'Review end-to-end processes and customer journeys for regulatory compliance and robustness.',
-			'Led pulse check projects: built dashboards for volume and scheduling, turned data into actions for stakeholders.',
-			'Pitched to a senior web engineer, then led the migration of an internal React and TypeScript app, adding a theme provider and replacing deprecated dependencies.',
-			'Triage and build quality-of-life features from user feedback in Slack.',
+			"Technical QA liaison for the move from Google Workspace tools to Monzo's internal workflow platform. Helped roll out the Universal QA Scorecard across Operations, with a requirements catalogue, change log and approval process.",
+			'Analysed 35,000+ vulnerable customer work items and found roughly one in four had never entered QA sampling. Flagged the underrepresented high-risk queues before a planned migration.',
+			'Built BigQuery sampling logic and Apps Script allocators for Core Support, Complaints and others. Built the second-check sampling tool UK Operations QA adopted.',
+			'Launched customer impact checks for complaints and vulnerability cases, and rebased headline QA rates in Looker on material failures.',
+			'Built a prototype and migration plan to move Customer Outcome Testing off Airtable, working with Security and Data Protection on sensitive data.',
+			'Trained 11 analysts in SQL, dbt and data connectors.',
 		],
 	},
 	{
 		org: 'Monzo',
-		title: 'Card Payment Disputes Expert',
-		period: 'Jan 2023 to Oct 2023',
+		title: 'Frontend contributor, internal tools',
+		period: 'Alongside ops roles',
 		points: [
-			'Ran the chargeback lifecycle with Mastercard and acted as escalation point.',
-			'Proposed a task migration that cut handling time and cost.',
-			'Diagnosed and resolved a security incident proactively.',
+			'Shipped production features: image flip (thousands of daily users), waveform graphs for call navigation, customer note improvements, scroll-to-view for search.',
+			'Partnered with the Web Tech Lead on the BizOps theme migration, merging 20+ changes. Migrated a renderer from strings to typed money values.',
+			'Added a soft block for empty customer notes that reduced QA fails. Fixed timeline components to UTC.',
+			'Fixed failing tests to unblock engineers and gave component context during a Disputes incident.',
+			'Recognised at All Hands for contributions to engineering.',
 		],
 	},
 	{
 		org: 'Monzo',
-		title: 'Card Payment Disputes, Customer Service',
-		period: 'Apr 2022 to Jan 2023',
+		title: 'Customer Service, Card Payment Disputes, Quality Assessor',
+		period: 'Apr 2022 to Jan 2025',
 		points: [
-			'First chargebacks, risk assessments and exit decisions.',
-			'Improved team tooling and coached teammates.',
+			'Ran the chargeback lifecycle with Mastercard as an escalation point, including risk assessments and exit decisions.',
+			'Reviewed end-to-end processes for regulatory compliance as a Quality Assessor.',
 		],
 	},
 	{
-		org: 'Freelance',
-		title: 'Video Editor',
-		period: 'Feb 2021 to Apr 2022',
+		org: 'Earlier',
+		title: 'Video editor, sound and light technician, retail',
+		period: '2016 to 2022',
 		points: [
-			'Edited 50+ long-form videos and brand content for YouTube, TikTok and Twitter.',
-		],
-	},
-	{
-		org: 'Hull University Union',
-		title: 'Sound and Light Technician',
-		period: 'Oct 2019 to May 2021',
-		points: [
-			'Technical director, lighting operator and sound engineer for multi-venue events.',
+			'Freelance video editor for content creators. Technical director at Hull University Union events. Customer service at Wilko and McDonald\'s.',
 		],
 	},
 ];
@@ -127,14 +123,24 @@ export const caseStudies: CaseStudy[] = [
 		slug: 'adopt-dont-shop',
 	},
 	{
-		title: 'Internal tooling at Monzo',
-		tag: 'Day job',
-		summary: 'Migrating and modernising an internal React app.',
+		title: 'Internal tools at Monzo',
+		tag: 'Day job · production frontend',
+		summary: "Features shipped into the tools Monzo's operations teams use all day.",
 		problem:
-			'An internal web app with deprecated dependencies and no theming. Not my team, not my job title.',
+			'Ops staff live in internal tools. Small friction, repeated thousands of times a day, costs real time and causes QA fails.',
 		built:
-			'I asked a senior engineer if I could lead the migration. I added a theme provider, replaced deprecated packages and now ship fixes from user feedback.',
+			'Image flip (thousands of daily users), call waveform navigation, a soft block on empty notes that cut QA fails, and 20+ merged changes on a theme migration with the Web Tech Lead.',
 		stack: ['React', 'TypeScript'],
+	},
+	{
+		title: 'QA coverage and sampling',
+		tag: 'Day job · data',
+		summary: 'Making sure the riskiest customer cases actually get checked.',
+		problem:
+			'Roughly one in four vulnerable customer work items had never entered the QA sampling pool.',
+		built:
+			'Analysed 35,000+ items, showed which high-risk queues were missing, and flagged it before a migration. Built the BigQuery sampling logic, allocators and Looker reporting teams now rely on.',
+		stack: ['BigQuery', 'SQL', 'dbt', 'Looker', 'Apps Script'],
 	},
 	{
 		title: 'BigMoji',

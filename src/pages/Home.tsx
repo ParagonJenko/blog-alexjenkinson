@@ -37,15 +37,15 @@ const Home = () => (
 			<div className='wrap'>
 				<p className='hero-status eyebrow fade-up'>
 					<span className='dot' aria-hidden />
-					Quality and Risk at Monzo · Software engineer
+					QA Analyst at Monzo · Software engineer
 				</p>
 				<h1 className='display fade-up d1'>
 					I find where things break. Then I <em>build the fix.</em>
 				</h1>
 				<p className='lede fade-up d2'>
-					I'm Alex. By day I work inside a regulated bank finding where
-					processes and products fail. The rest of the time I ship{' '}
-					<strong>full-stack TypeScript</strong>. I want to bring both to an
+					I'm Alex. At Monzo I find where processes fail, using data, and I
+					ship <strong>production frontend code</strong> into the tools
+					operations teams use every day. I want to bring both to an
 					engineering team that cares about getting things right.
 				</p>
 				<div className='hero-ctas fade-up d3'>
@@ -115,7 +115,7 @@ const Home = () => (
 					<div>
 						<p className='eyebrow'>Experience</p>
 						<h2 id='experience' className='section-title' style={{ marginTop: 16 }}>
-							Four roles at Monzo, each one closer to the code.
+							From customer service to production code, all at Monzo.
 						</h2>
 					</div>
 					<a className='text-link' href={profile.cv} target='_blank' rel='noopener noreferrer'>

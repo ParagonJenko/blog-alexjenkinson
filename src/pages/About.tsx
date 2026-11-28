@@ -31,8 +31,8 @@ const About = () => (
 				<p className='lede'>
 					I learn by doing and I need to know <strong>why</strong>. That
 					combination took me from customer service at Monzo, through card
-					disputes and quality assurance, to leading a React migration I wasn't
-					hired to do.
+					disputes and quality assurance, to shipping production code I wasn't hired to
+					write.
 				</p>
 			</div>
 		</header>
@@ -46,14 +46,15 @@ const About = () => (
 							I studied Computer Science with Software Engineering at the
 							University of Hull. I joined Monzo in 2022 and have worked my way
 							through customer service, card payment disputes with Mastercard,
-							and into Quality, where I review processes for regulatory
-							compliance and find where they fail.
+							and into Quality. I'm now a QA Analyst: I build the sampling,
+							data and reporting that make sure the riskiest customer cases get
+							checked.
 						</p>
 						<p className='muted'>
 							Alongside that I build. Adopt Don't Shop is a full-stack platform
 							for UK animal rescues. BigMoji is a tool my colleagues use in
-							Slack. At work I pitched and now lead the migration of an internal
-							React and TypeScript app.
+							Slack. At work I ship production features into Monzo's internal
+							tools and was recognised at All Hands for it.
 						</p>
 						<p className='muted'>
 							Before Monzo I edited 50+ videos for content creators and ran
