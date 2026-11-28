@@ -1,181 +1,230 @@
+import { FiArrowRight, FiDownload, FiGithub, FiLinkedin } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import styled, { keyframes } from 'styled-components';
+import CaseCard from '../components/CaseCard';
+import PostList from '../components/PostList';
+import {
+	caseStudies,
+	education,
+	experience,
+	facts,
+	pillars,
+	profile,
+} from '../data/profile';
+import { posts } from '../utils/content';
 
-const fadeIn = keyframes`
-	from {
-		opacity: 0;
-		transform: translateY(20px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-`;
+const workingStyle = [
+	{
+		title: 'Direct, literal, no subtext',
+		body: 'I say what I mean. In code review and incident work that saves everyone time.',
+	},
+	{
+		title: 'Written first',
+		body: 'I do my best thinking in docs, issues and PR comments. Decisions get written down.',
+	},
+	{
+		title: 'Pattern spotting',
+		body: 'I notice the edge case, the inconsistent rule, the step everyone skips.',
+	},
+	{
+		title: 'Deep focus',
+		body: 'Give me a hard, well-defined problem and I will not stop pulling the thread.',
+	},
+];
 
-const HomeContainer = styled.div`
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	width: 100%;
-	min-height: calc(100vh - 80px);
-	position: relative;
-	overflow: hidden;
-`;
+const Home = () => (
+	<>
+		<section className='hero'>
+			<div className='wrap'>
+				<p className='hero-status eyebrow fade-up'>
+					<span className='dot' aria-hidden />
+					QA Analyst at Monzo · Software engineer
+				</p>
+				<h1 className='display fade-up d1'>
+					I find where things break. Then I <em>build the fix.</em>
+				</h1>
+				<p className='lede fade-up d2'>
+					I'm Alex. At Monzo I find where processes fail, using data, and I
+					ship <strong>production frontend code</strong> into the tools
+					operations teams use every day. I want to bring both to an
+					engineering team that cares about getting things right.
+				</p>
+				<div className='hero-ctas fade-up d3'>
+					<Link className='btn btn-primary' to='/work'>
+						See my work <FiArrowRight />
+					</Link>
+					<a className='btn btn-ghost' href={profile.cv} download>
+						<FiDownload /> Download CV
+					</a>
+				</div>
 
-const HeroSection = styled.div`
-	width: 100%;
-	height: 70vh;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	position: relative;
-	background-image: ${({ theme }) => theme.backgroundImage || 'none'};
-	background-size: cover;
-	background-position: center;
-	background-attachment: fixed;
+				<dl className='facts'>
+					{facts.map((f) => (
+						<div className='fact' key={f.label}>
+							<dt className='fact-value'>{f.value}</dt>
+							<dd className='fact-label'>{f.label}</dd>
+						</div>
+					))}
+				</dl>
+			</div>
+		</section>
 
-	&::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		background: ${({ theme }) => theme.overlayColor || 'rgba(0, 0, 0, 0.5)'};
-	}
-`;
+		<section className='section' aria-labelledby='bring'>
+			<div className='wrap'>
+				<div className='section-head'>
+					<p className='eyebrow'>What I bring</p>
+					<h2 id='bring' className='section-title'>
+						Engineer with an operator's eye for risk.
+					</h2>
+				</div>
+				<div className='pillars'>
+					{pillars.map((p) => (
+						<div className='pillar' key={p.title}>
+							<span className='eyebrow'>{p.kicker}</span>
+							<h3>{p.title}</h3>
+							<p>{p.body}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
 
-const WelcomeSection = styled.section`
-	max-width: 800px;
-	width: 100%;
-	text-align: center;
-	padding: 2rem;
-	position: relative;
-	z-index: 1;
-	animation: ${fadeIn} 1s ease-out;
-	background: ${({ theme }) =>
-		`rgba(${theme.primary === '#390c06' ? '26, 19, 13' : '0, 0, 0'}, 0.1)`};
-	border-radius: 15px;
-	backdrop-filter: blur(5px);
-`;
+		<section className='section' aria-labelledby='work'>
+			<div className='wrap'>
+				<div className='section-head section-head-row'>
+					<div>
+						<p className='eyebrow'>Selected work</p>
+						<h2 id='work' className='section-title' style={{ marginTop: 16 }}>
+							Things I've built and shipped.
+						</h2>
+					</div>
+					<Link className='text-link' to='/work'>
+						All projects
+					</Link>
+				</div>
+				<div className='cases'>
+					{caseStudies.map((c, i) => (
+						<CaseCard key={c.title} c={c} featured={i === 0} />
+					))}
+				</div>
+			</div>
+		</section>
 
-const Title = styled.h1`
-	margin-bottom: 1.5rem;
-	font-size: clamp(2.5rem, 8vw, 5rem);
-	font-family: ${({ theme }) => theme.headerFont};
-	color: ${({ theme }) => theme.text};
-	text-shadow: ${({ theme }) => `
-		0 0 10px rgba(0, 0, 0, 0.8),
-		0 0 20px ${theme.accent},
-		0 0 30px rgba(0, 0, 0, 0.6)
-	`};
-`;
+		<section className='section' aria-labelledby='experience'>
+			<div className='wrap'>
+				<div className='section-head section-head-row'>
+					<div>
+						<p className='eyebrow'>Experience</p>
+						<h2 id='experience' className='section-title' style={{ marginTop: 16 }}>
+							From customer service to production code, all at Monzo.
+						</h2>
+					</div>
+					<a className='text-link' href={profile.cv} target='_blank' rel='noopener noreferrer'>
+						Full CV
+					</a>
+				</div>
+				<ol className='timeline'>
+					{experience.map((r) => (
+						<li className='role' key={r.title + r.period}>
+							<span className='role-period'>{r.period}</span>
+							<div>
+								<h3>
+									{r.title} <span>· {r.org}</span>
+								</h3>
+								<ul>
+									{r.points.map((pt) => (
+										<li key={pt}>{pt}</li>
+									))}
+								</ul>
+							</div>
+						</li>
+					))}
+					<li className='role'>
+						<span className='role-period'>{education.period}</span>
+						<div>
+							<h3>
+								{education.title} <span>· {education.org}</span>
+							</h3>
+						</div>
+					</li>
+				</ol>
+			</div>
+		</section>
 
-const Subtitle = styled.p`
-	font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-	line-height: 1.6;
-	color: ${({ theme }) => theme.text};
-	margin-bottom: 2rem;
-	max-width: 600px;
-	margin-left: auto;
-	margin-right: auto;
-	text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-	padding: 1rem;
-`;
-
-const CTAButton = styled(Link)`
-	padding: 1rem 2rem;
-	font-size: 1.2rem;
-	background-color: ${({ theme }) => theme.secondary};
-	color: ${({ theme }) => theme.text};
-	border: none;
-	border-radius: 5px;
-	cursor: pointer;
-	transition: transform 0.2s ease, box-shadow 0.2s ease;
-	font-family: ${({ theme }) => theme.font};
-	text-decoration: none;
-	display: inline-block;
-
-	&:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-	}
-`;
-
-const FeaturesGrid = styled.div`
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-	gap: 2rem;
-	padding: 4rem 2rem;
-	max-width: 1200px;
-	width: 100%;
-	margin: 0 auto;
-`;
-
-const FeatureCard = styled.div`
-	background: ${({ theme }) =>
-		`rgba(${theme.primary === '#390c06' ? '26, 19, 13' : '0, 0, 0'}, 0.2)`};
-	padding: 2rem;
-	border-radius: 10px;
-	text-align: center;
-	transition: transform 0.3s ease;
-	backdrop-filter: blur(5px);
-	border: 1px solid ${({ theme }) => theme.border};
-
-	&:hover {
-		transform: translateY(-5px);
-	}
-
-	h3 {
-		color: ${({ theme }) => theme.specialAccent || theme.accent};
-		margin-bottom: 1rem;
-		font-family: ${({ theme }) => theme.headerFont};
-		text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-	}
-
-	p {
-		color: ${({ theme }) => theme.text};
-		text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
-	}
-`;
-
-const Home = () => {
-	return (
-		<HomeContainer>
-			<HeroSection>
-				<WelcomeSection>
-					<Title>Welcome to Jenko's Junkyard</Title>
-					<Subtitle>
-						A place for my mind to unload it's various thoughts and ideas
-					</Subtitle>
-					<CTAButton to='/blog'>Explore My Blog</CTAButton>
-				</WelcomeSection>
-			</HeroSection>
-			<FeaturesGrid>
-				<FeatureCard>
-					<h3>Tech Insights</h3>
-					<p>
-						Personal deep dives into software development, best practices, and
-						technology I pick up over time.
+		<section className='section' aria-labelledby='working'>
+			<div className='wrap split'>
+				<div>
+					<p className='eyebrow'>Working with me</p>
+					<h2 id='working' className='section-title' style={{ margin: '16px 0 24px' }}>
+						Autistic and ADHD. It's part of how I work well.
+					</h2>
+					<p className='muted'>
+						I'm open about being AuDHD because it explains my strengths and
+						tells you how to get the best from me. I've written down what
+						helps, including the interview adjustments I ask for.
 					</p>
-				</FeatureCard>
-				<FeatureCard>
-					<h3>Personal Projects</h3>
-					<p>
-						Showcasing my journey through various coding adventures and creative
-						endeavors.
+					<p style={{ marginTop: 24 }}>
+						<Link className='text-link' to='/about#working-style'>
+							How to work with me
+						</Link>
 					</p>
-				</FeatureCard>
-				<FeatureCard>
-					<h3>Learning Journey</h3>
-					<p>
-						Sharing experiences and lessons learned along the path of continuous
-						improvement.
-					</p>
-				</FeatureCard>
-			</FeaturesGrid>
-		</HomeContainer>
-	);
-};
+				</div>
+				<ul className='checklist'>
+					{workingStyle.map((w) => (
+						<li key={w.title}>
+							<div>
+								<strong>{w.title}</strong>
+								<span>{w.body}</span>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+
+		<section className='section' aria-labelledby='writing'>
+			<div className='wrap'>
+				<div className='section-head section-head-row'>
+					<div>
+						<p className='eyebrow'>Writing</p>
+						<h2 id='writing' className='section-title' style={{ marginTop: 16 }}>
+							How I think, in long form.
+						</h2>
+					</div>
+					<Link className='text-link' to='/writing'>
+						All posts
+					</Link>
+				</div>
+				<PostList items={posts.slice(0, 4)} />
+			</div>
+		</section>
+
+		<section className='contact' id='contact' aria-labelledby='contact-h'>
+			<div className='wrap'>
+				<p className='eyebrow'>Contact</p>
+				<h2 id='contact-h' className='display' style={{ marginTop: 16 }}>
+					Let's <em>talk.</em>
+				</h2>
+				<p className='lede'>
+					Hiring for an engineering role, or want a second pair of eyes on a
+					process? Email is best. I reply in writing.
+				</p>
+				<a className='contact-email' href={`mailto:${profile.email}`}>
+					{profile.email}
+				</a>
+				<div className='contact-links'>
+					<a className='btn btn-ghost' href={profile.links.linkedin} target='_blank' rel='noopener noreferrer'>
+						<FiLinkedin /> LinkedIn
+					</a>
+					<a className='btn btn-ghost' href={profile.links.github} target='_blank' rel='noopener noreferrer'>
+						<FiGithub /> GitHub
+					</a>
+					<a className='btn btn-ghost' href={profile.cv} download>
+						<FiDownload /> CV
+					</a>
+				</div>
+			</div>
+		</section>
+	</>
+);
 
 export default Home;

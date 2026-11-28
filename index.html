@@ -1,17 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Alex Jenkinson · Software engineer with a risk and compliance background</title>
+		<meta
+			name="description"
+			content="Alex Jenkinson: QA Analyst at Monzo and frontend TypeScript engineer. I find where things break, then I build the fix."
+		/>
+		<meta property="og:title" content="Alex Jenkinson" />
+		<meta
+			property="og:description"
+			content="QA Analyst at Monzo and frontend TypeScript engineer. I find where things break, then I build the fix."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://alexjenkinson.com/" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#12110e" media="(prefers-color-scheme: dark)" />
+		<link rel="canonical" href="https://alexjenkinson.com/" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Alex Jenkinson's Blog</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+		/>
+		<script>
+			// Apply saved theme before paint to avoid a flash.
+			try {
+				var t = localStorage.getItem('theme');
+				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+			} catch (e) {}
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>
-		<script type="module" src="/src/main.jsx"></script>
+		<noscript>
+			<p style="padding:24px;font-family:sans-serif">
+				Alex Jenkinson. QA Analyst at Monzo and frontend TypeScript engineer.
+				<a href="/CV.pdf">Download CV</a>.
+			</p>
+		</noscript>
+		<script type="module" src="/src/main.tsx"></script>
 	</body>
 </html>
-

@@ -10,7 +10,7 @@ export interface MarkdownContent {
 	slug: string;
 }
 
-export type ContentType = 'blog' | 'project';
+
 
 /**
  * Parses frontmatter from markdown content with type handling
@@ -25,9 +25,10 @@ export const parseFrontmatter = (
 	const metadata: Record<string, any> = {};
 
 	frontmatterLines.forEach((line) => {
-		const [key, ...valueParts] = line.split(':').map((part) => part.trim());
-		if (key && valueParts.length) {
-			let value = valueParts.join(':').trim();
+		const idx = line.indexOf(':');
+		const key = idx > 0 ? line.slice(0, idx).trim() : '';
+		if (key) {
+			let value = line.slice(idx + 1).trim();
 
 			// Remove quotes if present
 			if (value.startsWith("'") && value.endsWith("'")) {
@@ -64,51 +65,4 @@ export const parseFrontmatter = (
 		content: mainContent,
 		slug: '', // Will be set by the loading function
 	};
-};
-
-/**
- * Loads markdown files from a directory and parses them
- */
-export const loadMarkdownFiles = async (
-	contentType: ContentType,
-	options: FrontmatterParseOptions = {}
-): Promise<MarkdownContent[]> => {
-	let files: Record<string, string>;
-
-	// Use literal patterns based on content type
-	if (contentType === 'blog') {
-		files = import.meta.glob('/src/content/blog/**/*.{md,mdx}', {
-			as: 'raw',
-			eager: true,
-		});
-	} else {
-		files = import.meta.glob('/src/content/projects/**/*.md', {
-			as: 'raw',
-			eager: true,
-		});
-	}
-
-	return Object.entries(files).map(([filepath, content]) => {
-		const parsed = parseFrontmatter(content, options);
-
-		// Generate slug from filepath
-		const pathParts = filepath.split('/');
-		const filename = pathParts[pathParts.length - 1]
-			.replace('.mdx', '')
-			.replace('.md', '');
-		parsed.slug = filename.toLowerCase();
-
-		return parsed;
-	});
-};
-
-/**
- * Sorts markdown content by date
- */
-export const sortByDate = (contents: MarkdownContent[]): MarkdownContent[] => {
-	return [...contents].sort(
-		(a, b) =>
-			new Date(b.frontmatter.date).getTime() -
-			new Date(a.frontmatter.date).getTime()
-	);
 };

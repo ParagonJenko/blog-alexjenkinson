@@ -1,0 +1,111 @@
+import { parseFrontmatter } from './markdown';
+
+export interface Post {
+	slug: string;
+	title: string;
+	date: string;
+	tags: string[];
+	series?: string;
+	series_order?: number;
+	summary?: string;
+	content: string;
+}
+
+export interface Project {
+	slug: string;
+	title: string;
+	description: string;
+	date: string;
+	tech: string[];
+	repository?: string;
+	live?: string;
+	link?: string;
+	status: string;
+	blog_posts: string[];
+	content: string;
+}
+
+const slugFromPath = (path: string) =>
+	path
+		.split('/')
+		.pop()!
+		.replace(/\.mdx?$/, '')
+		.toLowerCase();
+
+// Frontmatter in project files uses YAML lists for `tech`; the simple parser
+// only handles inline arrays, so pull dash-lists out here.
+const yamlList = (raw: string, key: string): string[] => {
+	const match = raw.match(new RegExp(`^${key}:\\s*\\n((?:\\s+-.*\\n?)+)`, 'm'));
+	if (!match) return [];
+	return match[1]
+		.split('\n')
+		.map((l) => l.replace(/^\s*-\s*/, '').trim())
+		.filter(Boolean);
+};
+
+const blogFiles = import.meta.glob('/src/content/blog/**/*.{md,mdx}', {
+	query: '?raw',
+	import: 'default',
+	eager: true,
+}) as Record<string, string>;
+
+const projectFiles = import.meta.glob('/src/content/projects/**/*.md', {
+	query: '?raw',
+	import: 'default',
+	eager: true,
+}) as Record<string, string>;
+
+export const posts: Post[] = Object.entries(blogFiles)
+	.map(([path, raw]) => {
+		const { frontmatter: fm, content } = parseFrontmatter(raw, {
+			arrayFields: ['tags'],
+			numberFields: ['series_order'],
+			booleanFields: ['draft'],
+		});
+		return {
+			slug: slugFromPath(path),
+			title: fm.title || slugFromPath(path),
+			date: fm.date || '',
+			tags: fm.tags || [],
+			series: fm.series,
+			series_order: fm.series_order,
+			summary: fm.summary,
+			content: content.replace(/^#\s.*\n/, ''), // drop duplicate H1
+			draft: fm.draft === true,
+		};
+	})
+	.filter((p) => !p.draft)
+	.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+export const projects: Project[] = Object.entries(projectFiles)
+	.map(([path, raw]) => {
+		const { frontmatter: fm, content } = parseFrontmatter(raw, {
+			arrayFields: ['blog_posts'],
+		});
+		return {
+			slug: slugFromPath(path).replace(/-project$/, ''),
+			title: fm.title || slugFromPath(path),
+			description: fm.description || '',
+			date: fm.date || '',
+			tech: yamlList(raw, 'tech'),
+			repository: fm.repository,
+			live: fm.live,
+			link: fm.link,
+			status: fm.status || 'Active',
+			blog_posts: fm.blog_posts || [],
+			content: content.replace(/^#\s.*\n/, ''),
+		};
+	})
+	.sort((a, b) => {
+		if (a.status !== b.status) return a.status === 'Active' ? -1 : 1;
+		return new Date(b.date).getTime() - new Date(a.date).getTime();
+	});
+
+export const formatDate = (d: string) =>
+	d
+		? new Date(d).toLocaleDateString('en-GB', {
+				day: 'numeric',
+				month: 'short',
+				year: 'numeric',
+		  })
+		: '';

@@ -8,7 +8,7 @@ tech:
   - Discord.js
   - Node.js
 repository: https://github.com/ideaSquared/ideasquared-bot
-blog_posts: [building-a-discord-bot-with-typescript]
+blog_posts: []
 version: 1.0.0
 status: Active
 ---
