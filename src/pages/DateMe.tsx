@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import { FiArrowRight, FiMail } from 'react-icons/fi';
+import { FiArrowRight, FiMail, FiMessageSquare } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { profile } from '../data/profile';
 
@@ -106,6 +106,9 @@ const dataRoom = [
 	{ to: '/writing/building-a-property-finder', label: 'The property finder', note: 'Evidence for slide 2' },
 	{ to: '/work', label: 'Things I have built', note: 'Proof of follow-through' },
 ];
+
+// Only shown on this page, not on the hiring parts of the site.
+const phone = { display: '07591 536353', e164: '+447591536353' };
 
 const TOTAL = 10;
 
@@ -332,7 +335,7 @@ const DateMe = () => {
 				}
 			>
 				<p className='lede'>
-					Email is best. Say hello and tell me one thing you could talk about
+					Email or text. Say hello and tell me one thing you could talk about
 					for an hour. I reply in writing, obviously.
 				</p>
 				<a
@@ -341,12 +344,18 @@ const DateMe = () => {
 				>
 					{profile.email}
 				</a>
+				<a className='contact-email' href={`sms:${phone.e164}`}>
+					{phone.display}
+				</a>
 				<p className='dm-cta'>
 					<a
 						className='btn btn-primary'
 						href={`mailto:${profile.email}?subject=${encodeURIComponent('Term sheet')}`}
 					>
 						<FiMail /> Email me
+					</a>
+					<a className='btn btn-ghost' href={`sms:${phone.e164}`}>
+						<FiMessageSquare /> Text me
 					</a>
 					<Link className='btn btn-ghost' to='/about'>
 						Read the serious version
