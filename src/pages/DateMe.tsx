@@ -4,10 +4,13 @@ import { Link } from 'react-router-dom';
 import { profile } from '../data/profile';
 
 // A pitch deck, but the product is a date with me.
-// Every claim comes from the rest of this site. The jokes are the only thing made up.
+// Every claim is true: most come from the rest of this site, the rest from me.
+// The jokes are the only thing made up.
 
 const traction = [
-	{ value: '2022', label: 'At the same company since. I commit.' },
+	{ value: '3', label: 'Cats. They were here first and they hold a veto.' },
+	{ value: '17', label: 'Tattoos. I do not fear commitment.' },
+	{ value: '2022', label: 'At the same company since. Low churn.' },
 	{ value: '50+', label: "Videos edited for other people's channels. I make others look good." },
 	{ value: '11', label: 'People I have taught SQL. I am patient.' },
 	{ value: '0', label: 'Subtext. There is nothing to decode.' },
@@ -31,8 +34,20 @@ const features = [
 		body: 'I notice the edge case, the inconsistent rule and the step everyone skips. I will remember the thing you mentioned once.',
 	},
 	{
-		title: 'Good with animals, structurally',
-		body: 'I built a whole platform to get rescue pets into homes. Read into that whatever you like.',
+		title: 'Vetted by three cats',
+		body: 'I live with three of them and I built a whole platform to get rescue pets into homes. Read into that whatever you like.',
+	},
+	{
+		title: 'Film night is sorted',
+		body: 'My favourite films are The Lord of the Rings. That is one date or three, depending on how it goes.',
+	},
+	{
+		title: 'Curated collections',
+		body: 'A Lego shelf and a collection of themed rubber ducks. Developers debug by explaining the problem to a duck. I have options.',
+	},
+	{
+		title: 'Indoor by default',
+		body: 'I spend most of my time inside working on things. You will always know where I am, and nights in are the core product.',
 	},
 	{
 		title: 'The lights work',
@@ -45,6 +60,8 @@ const landscape = [
 	{ row: 'Replies in full sentences', me: 'Yes', apps: '"hey"', ex: 'Seen 21:04' },
 	{ row: 'Documented disaster recovery plan', me: 'Yes', apps: 'No', ex: 'Was the disaster' },
 	{ row: 'Built a platform for rescue animals', me: 'Yes', apps: 'No', ex: 'No' },
+	{ row: 'Cats', me: '3', apps: 'One, borrowed for the photo', ex: 'Allergic' },
+	{ row: 'Themed rubber ducks', me: 'A collection', apps: 'No', ex: 'No' },
 	{ row: 'Will explain Proxmox unprompted', me: 'Yes (sorry)', apps: 'No', ex: 'No' },
 ];
 
@@ -64,6 +81,10 @@ const risks = [
 	{
 		title: 'Direct can land as blunt',
 		body: 'I am working on tone. I am not working on becoming someone else.',
+	},
+	{
+		title: 'The cats outrank you',
+		body: 'There are three and they were here first. If you are allergic, this is not the round for you.',
 	},
 	{
 		title: 'There is a homelab',
@@ -181,8 +202,7 @@ const DateMe = () => {
 				<p className='lede'>
 					Autistic and ADHD, direct, curious, and unable to leave a broken
 					thing alone. By day I find where things go wrong at a bank. By
-					night I build software, mostly for fun, occasionally for rescue
-					animals.
+					night I build software at home, supervised by three cats.
 				</p>
 				<p className='lede'>
 					I have been making things on the internet since my first Minecraft
@@ -262,8 +282,9 @@ const DateMe = () => {
 
 			<Slide n={8} kicker='Due diligence' title='The data room is open.'>
 				<p className='lede'>
-					Every claim in this deck has a source on this site. Please check my
-					working. I would.
+					Most claims in this deck have a source on this site. Please check
+					my working. I would. The cats, tattoos, Lego and ducks can be
+					inspected in person.
 				</p>
 				<ul className='dm-links'>
 					{dataRoom.map((d) => (

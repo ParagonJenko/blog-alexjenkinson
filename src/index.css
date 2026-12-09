@@ -1066,8 +1066,8 @@ h2.section-title {
 
 .dm-stats {
 	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 24px;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 28px 24px;
 	border-top: 1px solid var(--line);
 	padding-top: 24px;
 }
