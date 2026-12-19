@@ -13,7 +13,7 @@ repository: https://github.com/ideaSquared/adopt-dont-shop
 blog_posts: []
 live: https://adoptdontshop.app
 version: 1.0.0
-status: Active
+status: Closed beta planned
 ---
 
 # Adopt Don't Shop
