@@ -126,7 +126,9 @@ export const projects: Project[] = Object.entries(projectFiles)
 		};
 	})
 	.sort((a, b) => {
-		if (a.status !== b.status) return a.status === 'Active' ? -1 : 1;
+		// Active first, finished projects (stopped or deprecated) last, newest first within each group.
+		const rank = (s: string) => (s === 'Active' ? 0 : /^(stopped|deprecated)$/i.test(s) ? 2 : 1);
+		if (rank(a.status) !== rank(b.status)) return rank(a.status) - rank(b.status);
 		return new Date(b.date).getTime() - new Date(a.date).getTime();
 	});
 

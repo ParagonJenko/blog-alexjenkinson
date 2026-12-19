@@ -116,11 +116,36 @@ export const caseStudies: CaseStudy[] = [
 		problem:
 			'UK rescues run adoption on spreadsheets and Facebook groups. Adopters face a different process at every charity.',
 		built:
-			'Multi-role platform for adopters, rescues and admins: listings, search, application workflow, real-time messaging, S3 image storage and an admin dashboard.',
+			'Three apps on one platform: the adopter site, a rescue dashboard and an admin tool. The adoption flow works end to end. A closed beta with 3 to 5 rescues is planned for early 2027.',
 		stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
 		live: 'https://adoptdontshop.app',
 		repo: 'https://github.com/ideaSquared/adopt-dont-shop',
 		slug: 'adopt-dont-shop',
+	},
+	{
+		title: 'ideaSquared',
+		tag: 'My venture studio',
+		summary: 'A one-person UK venture studio that builds products in the open and tests each one before it grows.',
+		problem:
+			'Building several products alongside a full-time job, with limited hours and money, and deciding honestly which ones deserve more.',
+		built:
+			'A studio with written rules: one focus venture, 6 to 16 hours a week, go and stop numbers set before building, and a £200 monthly spend cap. Plus its own platform tools for deploys, logging and machine setup.',
+		stack: ['TypeScript', 'Cloudflare', 'GitHub Actions'],
+		live: 'https://ideasquared.co.uk',
+		repo: 'https://github.com/ideaSquared',
+		slug: 'ideasquared',
+	},
+	{
+		title: 'Muck In',
+		tag: 'Wellyboot Games · co-op game',
+		summary: 'A co-op farming game for up to four players, from my games label.',
+		problem:
+			'The hunch: farm chores are more fun with friends, and best when machines and workers take them over.',
+		built:
+			'Prototype 0.4, in private playtests over Steam co-op. A shared farm you work by hand, then automate with sprinklers, a farmhand crew, a hauler and a lorry. Then the animals, and the mucking out.',
+		stack: ['PC', 'Co-op', 'Steam'],
+		live: 'https://wellybootgames.com/games/muck-in/',
+		slug: 'muck-in',
 	},
 	{
 		title: 'Internal tools at Monzo',

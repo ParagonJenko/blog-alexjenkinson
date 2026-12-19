@@ -13,6 +13,7 @@ const traction = [
 	{ value: '2022', label: 'At the same company since. Low churn.' },
 	{ value: '50+', label: "Videos edited for other people's channels. I make others look good." },
 	{ value: '11', label: 'People I have taught SQL. I am patient.' },
+	{ value: '3', label: 'Games in development at my games label. Player two wanted.' },
 	{ value: '0', label: 'Subtext. There is nothing to decode.' },
 ];
 
@@ -50,6 +51,14 @@ const features = [
 		body: 'I spend most of my time inside working on things. You will always know where I am, and nights in are the core product.',
 	},
 	{
+		title: 'Founder energy',
+		body: 'I run ideaSquared, a small UK venture studio, alongside my day job. Every idea gets go and stop numbers before I build it. I will hold this date to the same standard.',
+	},
+	{
+		title: 'Co-op by design',
+		body: 'My games label, Wellyboot Games, is making Muck In: a co-op farming game for up to four players. I can offer you a farm. It is virtual, and there is mucking out.',
+	},
+	{
 		title: 'The lights work',
 		body: 'My home is automated and the config lives in git. If anything breaks, I can rebuild the house from a repo.',
 	},
@@ -60,6 +69,8 @@ const landscape = [
 	{ row: 'Replies in full sentences', me: 'Yes', apps: '"hey"', ex: 'Seen 21:04' },
 	{ row: 'Documented disaster recovery plan', me: 'Yes', apps: 'No', ex: 'Was the disaster' },
 	{ row: 'Built a platform for rescue animals', me: 'Yes', apps: 'No', ex: 'No' },
+	{ row: 'Runs a venture studio', me: 'Yes, in the open', apps: 'No', ex: 'Ran off' },
+	{ row: 'Makes co-op games', me: 'Muck In, up to 4 players', apps: 'No', ex: 'Single-player only' },
 	{ row: 'Cats', me: '3', apps: 'One, borrowed for the photo', ex: 'Allergic' },
 	{ row: 'Themed rubber ducks', me: 'A collection', apps: 'No', ex: 'No' },
 	{ row: 'Will explain Proxmox unprompted', me: 'Yes (sorry)', apps: 'No', ex: 'No' },
@@ -87,6 +98,10 @@ const risks = [
 		body: 'There are three and they were here first. If you are allergic, this is not the round for you.',
 	},
 	{
+		title: 'Some evenings are booked',
+		body: 'ideaSquared runs on 6 to 16 hours a week alongside a full-time job. I plan around it, and I will plan around you.',
+	},
+	{
 		title: 'There is a homelab',
 		body: 'It has monitoring. I once filled a disk on purpose to see what would happen. You will hear about it.',
 	},
@@ -105,6 +120,8 @@ const dataRoom = [
 	{ to: '/writing/being-audhddev', label: 'Being an AuDHD developer', note: 'How my brain works' },
 	{ to: '/writing/building-a-property-finder', label: 'The property finder', note: 'Evidence for slide 2' },
 	{ to: '/work', label: 'Things I have built', note: 'Proof of follow-through' },
+	{ href: 'https://ideasquared.co.uk/', label: 'ideaSquared', note: 'My venture studio' },
+	{ href: 'https://wellybootgames.com/games/muck-in/', label: 'Muck In', note: 'Our first date could be a playtest' },
 ];
 
 // Only shown on this page, not on the hiring parts of the site.
@@ -205,7 +222,15 @@ const DateMe = () => {
 				<p className='lede'>
 					Autistic and ADHD, direct, curious, and unable to leave a broken
 					thing alone. By day I find where things go wrong at a bank. By
-					night I build software at home, supervised by three cats.
+					night I run{' '}
+					<a className='text-link' href='https://ideasquared.co.uk/'>
+						ideaSquared
+					</a>
+					, my small venture studio, and its games label{' '}
+					<a className='text-link' href='https://wellybootgames.com/'>
+						Wellyboot Games
+					</a>
+					, supervised by three cats.
 				</p>
 				<p className='lede'>
 					I have been making things on the internet since my first Minecraft
@@ -290,15 +315,20 @@ const DateMe = () => {
 					inspected in person.
 				</p>
 				<ul className='dm-links'>
-					{dataRoom.map((d) => (
-						<li key={d.to}>
-							<Link to={d.to}>
+					{dataRoom.map((d) => {
+						const inner = (
+							<>
 								<span className='dm-link-label'>{d.label}</span>
 								<span className='dm-link-note'>{d.note}</span>
 								<FiArrowRight aria-hidden />
-							</Link>
-						</li>
-					))}
+							</>
+						);
+						return (
+							<li key={d.label}>
+								{d.to ? <Link to={d.to}>{inner}</Link> : <a href={d.href}>{inner}</a>}
+							</li>
+						);
+					})}
 				</ul>
 			</Slide>
 

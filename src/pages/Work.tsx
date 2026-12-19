@@ -35,7 +35,7 @@ export const WorkIndex = () => {
 				{others.length > 0 && (
 					<div className='wrap' style={{ marginTop: 72 }}>
 						<p className='eyebrow' style={{ marginBottom: 16 }}>
-							Also built
+							Everything else I work on
 						</p>
 						<ul className='post-list'>
 							{others.map((p) => (
