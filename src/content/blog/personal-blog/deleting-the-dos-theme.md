@@ -4,7 +4,7 @@ date: '2026-12-19'
 tags: ['blog', 'design', 'react', 'side projects', 'personal']
 series: 'Personal Blog'
 series_order: 2
-draft: true
+draft: false
 summary: 'In 2025 I said the theme switcher was the part of this site I was most pleased with. In 2026 I deleted it. This is why, what replaced it, and why I do not miss it.'
 ---
 

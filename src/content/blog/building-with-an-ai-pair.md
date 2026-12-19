@@ -2,7 +2,7 @@
 title: 'Building My Site With an AI Pair'
 date: '2026-12-19'
 tags: ['ai', 'claude', 'developer life', 'audhd', 'side projects', 'personal']
-draft: true
+draft: false
 summary: 'Every commit on this site since November 2026 is co-authored by Claude. I work more like an engineering manager than a coder now. This is how that works, how I check the output, and why it suits my brain.'
 ---
 

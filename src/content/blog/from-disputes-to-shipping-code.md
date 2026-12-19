@@ -2,7 +2,7 @@
 title: 'From Card Disputes to Shipping Frontend Code'
 date: '2026-12-19'
 tags: ['career', 'qa', 'frontend', 'developer life', 'personal']
-draft: true
+draft: false
 summary: 'I did not join as an engineer. I started in customer service, moved into card disputes and QA, and ended up shipping production frontend code. This is a short account of how that happened.'
 ---
 

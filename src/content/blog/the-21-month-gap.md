@@ -2,7 +2,7 @@
 title: 'Twenty-One Months of Nothing, Then Everything in a Day'
 date: '2026-12-19'
 tags: ['adhd', 'autism', 'audhd', 'neurodiversity', 'side projects', 'personal']
-draft: true
+draft: false
 summary: 'My git history for this site has two big days and almost nothing in between. This is what that pattern looks like from the inside, why the gap happened, and why I have stopped treating it as failure.'
 ---
 

@@ -4,7 +4,7 @@ date: '2026-12-19'
 tags: ['blog', 'writing', 'javascript', 'netlify', 'side projects']
 series: 'Personal Blog'
 series_order: 3
-draft: true
+draft: false
 summary: 'I write for my own site and for ideaSquared. I wanted both in one list without copying company posts onto my site. This is how I decided what goes where, and the build script that reads a site with no feed.'
 ---
 
