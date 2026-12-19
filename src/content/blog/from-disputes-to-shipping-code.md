@@ -3,52 +3,42 @@ title: 'From Card Disputes to Shipping Frontend Code'
 date: '2026-12-19'
 tags: ['career', 'qa', 'frontend', 'developer life', 'personal']
 draft: true
-summary: 'I did not join as an engineer. I started in customer service, moved into card disputes and QA, and ended up shipping production frontend code. This is how that happened.'
+summary: 'I did not join as an engineer. I started in customer service, moved into card disputes and QA, and ended up shipping production frontend code. This is a short account of how that happened.'
 ---
-
-> TODO (Alex): before publishing, check your employer's rules on writing about internal work. Everything below is already on your public CV and this site, but a whole post is a different thing. Remove these notes before setting `draft: false`.
 
 I did not get into engineering work through the front door. I have never had a job with "engineer" in the title. I have still shipped production frontend features used by thousands of people a day.
 
-This is how that happened, and what I would tell anyone trying the same route.
+I cannot say much about internal work, so this is short. It is about the route, not the details.
 
 ## Where I started
 
 I joined Monzo in April 2022 in customer service. From there I moved into card payment disputes, where I ran the chargeback process with Mastercard and became an escalation point. Then I became a Quality Assessor, reviewing processes end to end for regulatory compliance.
 
-> TODO (Alex): what was it like? What did disputes teach you that you still use?
+None of that is engineering. Some of it turned out to matter.
 
-None of that is engineering. All of it turned out to matter.
+## Getting into the code: dark mode
 
-## Getting into the code
+My way in was dark mode.
 
-> TODO (Alex): this is the part readers will want most. How did you make your first change to the internal tools? Did someone invite you, did you ask, did you just open a pull request? What made it possible?
+An engineer had built a prototype of dark mode for the internal tools and started making it work across them. Then they left the company, and the work was abandoned.
 
-Since then I have shipped:
+I wanted dark mode. So I reached out to the tech lead, told them what experience I had, and offered to help. We worked on it together and got it done. That became more than 20 merged changes in the theme migration.
 
-- An image flip feature used by thousands of people a day
-- Waveform graphs for navigating calls
-- Improvements to customer notes, including a soft block on empty notes that reduced QA fails
-- Scroll-to-view for search
-- More than 20 merged changes in a frontend theme migration, with the Web Tech Lead
+I did not wait to be invited. There was an unfinished thing I cared about, and I asked if I could help finish it.
 
 ## Why the ops background helped
 
-The empty-notes soft block is the best example. I knew empty notes caused QA fails because I had marked them as fails. An engineer who had never done QA would not have known that was a problem worth fixing.
+The best example is empty customer notes. Doing QA, I noticed that empty notes were causing QA fails. I knew this could be fixed with engineering rather than more training, so I built a soft block that warns before an empty note is saved. It reduced QA fails.
 
-> TODO (Alex): check that is the real story. Add another example if you have one.
+An engineer who had never done QA would not have known that was a problem worth fixing. That is the main advantage of coming from operations. I know where the work hurts, because I did the work.
 
-I think this is the main advantage of coming from operations. I know where the work hurts, because I did the work.
+## Now
 
-## Now: QA Analyst
+Since February 2025 I have been a Quality Assurance Analyst. At the moment my job is leading technical migrations, as the bridge between Operations, Engineering and QA. I also pick up analytics engineering and data analysis work to support the team while we move to tools that scale.
 
-Since February 2025 I have been a Quality Assurance Analyst. The job sits between operations and data. I write BigQuery sampling logic, build allocation tools in Apps Script, report in Looker, and I trained 11 analysts to write their own SQL and dbt.
-
-> TODO (Alex): how does the frontend work fit alongside this role?
+That work has reached every department and senior leadership.
 
 ## What I would tell someone trying the same route
-
-> TODO (Alex): replace or keep. These are guesses at advice that fits your story.
 
 - **Fix the thing that annoys you.** Your first change does not need to be big. It needs to be a real problem you understand better than most.
 - **Pass code review like everyone else.** Do not ask for special treatment because you are not an engineer. Meet the same bar.

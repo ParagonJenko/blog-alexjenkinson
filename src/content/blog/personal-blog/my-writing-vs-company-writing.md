@@ -8,15 +8,13 @@ draft: true
 summary: 'I write for my own site and for ideaSquared. I wanted both in one list without copying company posts onto my site. This is how I decided what goes where, and the build script that reads a site with no feed.'
 ---
 
-> TODO (Alex): the technical half is accurate to the code. Check the reasoning in the first half. Remove these notes before setting `draft: false`.
-
 I write in two places. This site is mine. The [ideaSquared blog](https://ideasquared.co.uk/blog/) is the company's. For a while my site held copies of some ideaSquared posts, about Adopt Don't Shop and the ideaSquared Bot. In November 2026 I moved them off.
 
 ## Deciding what belongs where
 
-The rule I settled on is simple. If a post is about something the company owns, it lives on the company's site. If it is about my own stuff, it lives here.
+The rule is simple. Company things go on the company site. My own things go here.
 
-> TODO (Alex): is that the rule? Why did it matter to you? For example: one canonical copy for search engines, the company owning its own content, or keeping your site personal.
+I wanted a clear line between personal and business. ideaSquared posts are about products the company owns, written for the company's readers. This site is about me. Mixing them made it unclear which was which.
 
 The projects themselves stayed here as case studies. I built them, and they say something about what I can do. The long write-ups moved, because they belong to the product.
 
@@ -58,4 +56,4 @@ This is the same idea as the homelab rule that [monitoring informs and never pro
 
 ## What I would change
 
-> TODO (Alex): anything? For example, asking ideaSquared to publish a feed so the fallback is not needed.
+I would have ideaSquared publish a feed. The script already checks for one first, so the day it exists, the sitemap fallback stops being needed and nothing else has to change.
